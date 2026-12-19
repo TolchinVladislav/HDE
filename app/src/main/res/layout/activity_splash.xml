@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#2D73B9">
+
+
+        <!-- Размеры экрана андроида Пиксель 8 20:9 -->
+
+        <!-- 1/20 сверху  -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideTop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.05" />
+
+        <!-- 7/20 сверху  -->
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideArchPeak"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.35" />
+
+        <!-- 19/20 сверху  -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.95" />
+
+        <!-- 1/9 слева -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideLeft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.111" />
+
+        <!-- 8/9 слева  -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideRight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.889" />
+
+        <!--   HochDeutsch -->
+        <TextView
+            android:id="@+id/tvTitleLine1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:gravity="start|bottom"
+            android:fontFamily="@font/mef"
+            android:shadowColor="#111111"
+            android:shadowDx="4"
+            android:shadowDy="4"
+            android:shadowRadius="1"
+            android:text="HochDeutsch"
+            android:textColor="#FFFFFF"
+            app:autoSizeMaxTextSize="25sp"
+            app:autoSizeMinTextSize="24sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toTopOf="@+id/rowLine2"
+            app:layout_constraintEnd_toStartOf="@+id/guideRight"
+            app:layout_constraintStart_toEndOf="@+id/guideLeft"
+            app:layout_constraintTop_toBottomOf="@+id/guideTop" />
+
+        <!-- stars + Erfahrung -->
+        <LinearLayout
+            android:id="@+id/rowLine2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:gravity="start|top"
+            android:orientation="horizontal"
+            android:paddingTop="4dp"
+            app:layout_constraintBottom_toTopOf="@+id/guideArchPeak"
+            app:layout_constraintEnd_toStartOf="@+id/guideRight"
+            app:layout_constraintStart_toEndOf="@+id/guideLeft"
+            app:layout_constraintTop_toBottomOf="@+id/tvTitleLine1">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="22dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="2dp"
+                android:src="@drawable/ic_art_star" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="22dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/ic_art_star" />
+
+            <TextView
+                android:id="@+id/tvTitleLine2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="start|top"
+                android:fontFamily="@font/mef"
+                android:shadowColor="#111111"
+                android:shadowDx="4"
+                android:shadowDy="4"
+                android:shadowRadius="1"
+                android:text="Erfahrung"
+                android:textColor="#FFFFFF"
+                app:autoSizeMaxTextSize="25sp"
+                app:autoSizeMinTextSize="24sp"
+                app:autoSizeTextType="uniform" />
+        </LinearLayout>
+
+        <!-- Картинка в рамке с пологой симметричной аркой сверху (ширина 7/9, высота 12/20) -->
+        <com.example.notes_appcreator.utils.ArchArtworkView
+            android:id="@+id/ivSplashArt"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/splash1"
+            app:layout_constraintBottom_toTopOf="@+id/guideBottom"
+            app:layout_constraintEnd_toStartOf="@+id/guideRight"
+            app:layout_constraintStart_toEndOf="@+id/guideLeft"
+            app:layout_constraintTop_toBottomOf="@+id/guideArchPeak" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
